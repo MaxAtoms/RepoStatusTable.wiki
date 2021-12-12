@@ -1,3 +1,5 @@
+# Configuration Files
+
 RepoStatusTable is configured via a JSON file.
 The configuration is merged from two different locations:
 
@@ -8,9 +10,36 @@ Any setting declared in the working directory configuration file will override s
 
 A minimal configuration file contains at least one reference to a Git repository:
 
-```JSON
+```json
 {
     "Repos": {
         "RepoDirs": [ "/Path/To/A/Repo" ]
+}
+```
+
+# Configuration Sections
+
+## Repo Options
+
+Declares the repos that RepoStatusTable should process
+
+**Properties**
+
+`ReposRoot`: List of directories that may contain multiple VCS repositories
+`RepoDirs`: List of paths to directories. Each directory must contain a VCS repository
+
+**Example**
+
+```json
+{
+    "Repos": {
+        "ReposRoot": [
+            "/Path/To/A/Dir/Containing/Repos/1",
+            "/Path/To/A/Dir/Containing/Repos/2",
+        ],
+        "RepoDirs": [ 
+            "/Path/To/A/Repo/1",
+            "/Path/To/A/Repo/2"
+        ]
 }
 ```
