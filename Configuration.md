@@ -25,8 +25,8 @@ Declares the repos that RepoStatusTable should process
 
 **Properties**
 
-`ReposRoot`: List of directories that may contain multiple VCS repositories
-`RepoDirs`: List of paths to directories. Each directory must contain a VCS repository
+* `ReposRoot`: List of directories that may contain multiple VCS repositories
+* `RepoDirs`: List of paths to directories. Each directory must contain a VCS repository
 
 **Example**
 
