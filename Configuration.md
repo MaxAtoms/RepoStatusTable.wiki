@@ -10,9 +10,7 @@ A minimal configuration file contains at least one reference to a Git repository
 
 ```JSON
 {
-	"Repos": {
-		"RepoDirs": [
-			"/Path/To/A/Repo"
-		]
+    "Repos": {
+        "RepoDirs": [ "/Path/To/A/Repo" ]
 }
 ```
