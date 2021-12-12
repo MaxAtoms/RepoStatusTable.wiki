@@ -25,21 +25,38 @@ Declares the repos that RepoStatusTable should process
 
 **Properties**
 
-* `ReposRoot`: List of directories that may contain multiple VCS repositories
-* `RepoDirs`: List of paths to directories. Each directory must contain a VCS repository
+* `ReposRoot` (string array): List of directories that may contain multiple VCS repositories
+* `RepoDirs` (string array): List of paths to directories. Each directory must contain a VCS repository
 
 **Example**
 
 ```json
-{
-    "Repos": {
-        "ReposRoot": [
-            "/Path/To/A/Dir/Containing/Repos/1",
-            "/Path/To/A/Dir/Containing/Repos/2",
-        ],
-        "RepoDirs": [ 
-            "/Path/To/A/Repo/1",
-            "/Path/To/A/Repo/2"
-        ]
+"Repos": {
+    "ReposRoot": [
+        "/Path/To/A/Dir/Containing/Repos/1",
+        "/Path/To/A/Dir/Containing/Repos/2",
+    ],
+    "RepoDirs": [ 
+        "/Path/To/A/Repo/1",
+        "/Path/To/A/Repo/2"
+    ]
+}
+```
+
+## Headline Options
+
+Allows to optionally display a headline above the table
+
+**Properties**
+
+* `Enable` (bool): Declares whether a headline should be displayed.
+* `Text` (string): Text of the headline
+
+**Example**
+
+```json
+"Headline": {
+    "Enable": true,
+    "Text": "My Projects"
 }
 ```
