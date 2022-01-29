@@ -17,6 +17,8 @@ A minimal configuration file contains at least one reference to a Git repository
 }
 ```
 
+A complete example file is provided with the release ZIP package or can be found in the repository: [`exampleconfig.json`](https://github.com/MaxAtoms/RepoStatusTable/blob/trunk/src/RepoStatusTable/exampleconfig.json)
+
 # Configuration Sections
 
 ## Repo Options
@@ -189,10 +191,67 @@ I.e. a file must exist in each repository under the same path.
 }
 ```
 
-## SpectreConsole Options
+## Spectre Console Options
 
-### SpectreConsoleFiglet
+Customization of the headline and table look
 
-### SpectreConsoleTable
+### Spectre Console Figlet
+
+**Properties**
+
+* Alignment (string): "Left"/"Right"/"Center"
+* Color (Color): Color of the headline
+
+**Example**
+
+```json
+"SpectreConsoleFiglet": {
+    "Alignment": "Center",
+    "Color": {
+        "Notation": "RGB",
+        "Value": "255,0,0"
+    }
+}
+```
+
+### Spectre Console Table
+
+**Properties**
+
+* Alignment (string): "Left"/"Right"/"Center"
+* Expand (boolean): If set to true, the table will fill the complete terminal window width. Otherwise it will be as wide as the content needs it to be.
+* Border (string): See the [Spectre Console documentation](https://spectreconsole.net/appendix/borders). E.g. "Horizontal", "Minimal"
+* Color (Color): Color of the headline
+
+**Example**
+
+```json
+"SpectreConsoleTable": {
+    "Alignment": "Center",
+    "Border": "Horizontal",
+    "Expand": true,
+    "Color": {
+        "Notation": "RGB",
+        "Value": "255,0,0"
+    }
+}
+```
 
 ### Color
+
+**Properties**
+
+* Notation (string): "RGB"/"Hexadecimal"/"Name"
+* Value (string): Depending on the notation.
+  ** RGB: "255,0,0"
+  ** Hexadecimal: "#ffffff"
+  ** Name: See the [Spectre Console documentation](https://spectreconsole.net/appendix/colors). E.g. "maroon", "lime"
+
+**Example**
+
+```json
+"Color": {
+    "Notation": "RGB",
+    "Value": "255,0,0"
+}
+```
