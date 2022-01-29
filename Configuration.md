@@ -51,12 +51,148 @@ Allows to optionally display a headline above the table
 
 * `Enable` (bool): Declares whether a headline should be displayed.
 * `Text` (string): Text of the headline
+* `SpectreConsoleFiglet` (SpectreConsoleFiglet): Alignment and color
 
 **Example**
 
 ```json
 "Headline": {
     "Enable": true,
-    "Text": "My Projects"
+    "Text": "My Projects",
+    "Alignment": "Center",
+        "Color": {
+	    "Notation": "RGB",
+	    "Value": "255,0,0"
+    }
 }
 ```
+
+## Table Options
+
+Allows to customize the table
+
+**Properties**
+
+* `RenderMethod` (string): Either "Spectre Table Live" or "Spectre Table". 
+The live version will dynamically create the table rows as the data gets available. 
+This does not work in all terminal emulators.
+Therefore the second method is provided as fallback.
+* `SpectreConsoleTable` (SpectreConsoleTable): Alignment, borders, expansion and color
+
+**Example**
+
+```json
+"Table": {
+    "RenderMethod": "Spectre Table Live",
+    "SpectreConsoleTable": {
+        "Alignment": "Center",
+        "Border": "Horizontal",
+        "Expand": false,
+        "Color": {
+            "Notation": "RGB",
+            "Value": "255,0,0"
+        }
+    }
+}
+```
+
+## CellProviders
+
+A cell provider supplies a column for the table.
+Each cell represents the information the cell provider collected from a single repository.
+
+### General options
+
+Some options are available for all cell providers
+
+**Properties**
+
+* Position (int): Determines the position of the resulting column.
+* Enable (boolean): Determines whether the information provided by the cell provider is shown
+* Heading (string): Alternative heading title for the column
+
+### Directory Name Provider
+
+Shows the directory name as a column in the table
+
+**Properties**
+
+No additional properties
+
+**Example**
+
+```json
+"CellProviders": {
+    "DirectoryNameProvider": {
+        "Position": 0,
+        "Enable": true
+}
+```
+
+### Git Branch Provider
+
+Shows to which branch the HEAD of the repository currently points to.
+
+**Properties**
+
+No additional properties
+
+**Example**
+
+```json
+"CellProviders": {
+    "GitBranchProvider": {
+        "Position": 0,
+        "Enable": true
+}
+```
+
+### Git Status Provider
+
+Shows the status of the repository as a column in the table.
+
+**Properties**
+
+No additional properties
+
+**Example**
+
+```json
+"CellProviders": {
+    "GitStatusProvider": {
+        "Position": 0,
+        "Enable": true
+}
+```
+
+### File Content Provider
+
+Shows the content of a file as a column in the table.
+I.e. a file must exist in each repository under the same path.
+
+**Properties**
+
+* Path (string): Path to the file.
+* NumberOfLines (int): Number of lines that should be read from the file
+* IgnoreMissingFiles (boolean): Leave the cell empty if set to true and no file exists. If set to false and no file exists, an error will be shown.
+
+**Example**
+
+```json
+"FileContentProvider": {
+    "Position": 2,
+    "Enable": true,
+    "Heading": "Version",
+    "NumberOfLines": 1,
+    "IgnoreMissingFiles": true,
+    "Path": "VersionFile.txt"
+}
+```
+
+## SpectreConsole Options
+
+### SpectreConsoleFiglet
+
+### SpectreConsoleTable
+
+### Color
