@@ -243,9 +243,9 @@ Customization of the headline and table look
 
 * Notation (string): "RGB"/"Hexadecimal"/"Name"
 * Value (string): Depending on the notation.
-  ** RGB: "255,0,0"
-  ** Hexadecimal: "#ffffff"
-  ** Name: See the [Spectre Console documentation](https://spectreconsole.net/appendix/colors). E.g. "maroon", "lime"
+  * RGB: "255,0,0"
+  * Hexadecimal: "#ffffff"
+  * Name: See the [Spectre Console documentation](https://spectreconsole.net/appendix/colors). E.g. "maroon", "lime"
 
 **Example**
 
