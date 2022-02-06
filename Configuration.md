@@ -116,6 +116,8 @@ Some options are available for all cell providers
 * Position (int): Determines the position of the resulting column.
 * Enable (boolean): Determines whether the information provided by the cell provider is shown
 * Heading (string): Alternative heading title for the column
+  * If you use a terminal font supporting icons, you can use icons here as well
+  * [Spectre Console Markup](https://spectreconsole.net/markup) is also supported
 
 ### Directory Name Provider
 
