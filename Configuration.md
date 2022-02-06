@@ -29,6 +29,10 @@ Declares the repos that RepoStatusTable should process
 
 * `ReposRoot` (string array): List of directories that may contain multiple VCS repositories
 * `RepoDirs` (string array): List of paths to directories. Each directory must contain a VCS repository
+* `OrderBy` (string): Order aspect according to which the repos should be sorted in the table
+  * `Alphabetically`: Order repos according to the alphabet
+  * `LastModified`: Order repos depending to when they were last modified
+* `Order` (string): Order according to which the repos should be sorted in the table. Can be either Ascending or Descending
 
 **Example**
 
